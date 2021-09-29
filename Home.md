@@ -3,8 +3,8 @@ This contains an explanation of how the package manager works and what it has to
 # Features
 * Installing Extensions
 * Updating Extensions
-* [Checking for Updates](checking-for-updates)
-* [Patch-Minor Flarum Updates](patch-minor-flarum-updates)
+* [Checking for Updates](#checking-for-updates)
+* [Patch-Minor Flarum Updates](#patch-minor-flarum-updates)
 * [Global Update](#global-updates)
 
 # Requirements

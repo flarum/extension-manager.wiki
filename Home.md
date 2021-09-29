@@ -31,6 +31,10 @@ Each one of the features listed above is basically a composer command or two, an
 * [Erroring out on command failure](#command-failure).
 * Updating the last update check.
 * Dispatching an event.
+* If running an update:
+  + Clear Cache.
+  + Run Migrations.
+  + Publish Assets.
 
 ## Command Output Logging
 Considering this is still experimental and for the sake of easier support, each command output is logged to `storage/logs/composer` just like the flarum error logs, allowing to go back and see what happened during a command execution.

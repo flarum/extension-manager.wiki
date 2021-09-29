@@ -3,8 +3,8 @@ This contains an explanation of how the package manager works and what it has to
 # Features
 * Installing Extensions
 * Updating Extensions
-* Checking for Updates
-* Patch-Minor Flarum Update
+* [Checking for Updates](checking-for-updates)
+* Patch-Minor Flarum Updates
 * Global Update
 
 # Requirements
@@ -37,3 +37,10 @@ Considering this is still experimental and for the sake of easier support, each 
 
 ### Command Failure
 When a composer command fails (recognised by the exit code), an exception is thrown containing the output of the command which is displayed through a modal in the UI. With certain command failures, we try to guess the reason, for example trying to install an incompatible extension will fail with a specific output message, which we can currently guess and display along side the output as an error in the modal.
+
+# Checking for Updates
+This executes the command `composer outdated -D --format json` which checks for updates of packages directly required in the root `composer.json` and outputs the results in JSON format. Only packages marked as `semver-safe-update` and `update-possible` by composer are displayed.
+
+![flarum lan_admin (4)](https://user-images.githubusercontent.com/20267363/135272032-9de37599-b364-4e42-b234-1113135eaa83.png)
+
+# Patch-Minor Flarum Updates

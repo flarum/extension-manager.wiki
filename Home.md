@@ -57,5 +57,10 @@ This executes the command `command update flarum/* --prefer-dist --no-dev -a --w
 # Global Updates
 Runs the command `command update --prefer-dist --no-dev -a --with-all-dependencies`, useful for updating all packages.
 
+# Major Updates
+Remains untested.
+
+![major update UI](https://user-images.githubusercontent.com/20267363/135658430-ca88674e-c5ca-4fbf-a951-df37660887b1.png)
+
 # TODO
 https://github.com/flarum/package-manager/issues

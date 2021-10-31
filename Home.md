@@ -58,4 +58,4 @@ This executes the command `command update flarum/* --prefer-dist --no-dev -a --w
 Runs the command `command update --prefer-dist --no-dev -a --with-all-dependencies`, useful for updating all packages.
 
 # TODO
-https://github.com/SychO9/flarum-package-manager/issues
+https://github.com/flarum/package-manager/issues

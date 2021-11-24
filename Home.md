@@ -4,8 +4,10 @@ This contains an explanation of how the package manager works and what it has to
 * Installing Extensions
 * Updating Extensions
 * [Checking for Updates](#checking-for-updates)
+* [Global Flarum Update](#global-flarum-updates)
 * [Patch-Minor Flarum Updates](#patch-minor-flarum-updates)
-* [Global Update](#global-updates)
+* [Major Flarum Update](#major-flarum-updates)
+* [Flarum Updates (global, minor, major)](#flarum-updates-global-minor-major)
 
 # Requirements
 There are some obstacles that need to be taken care of before this can be used.
@@ -26,41 +28,46 @@ Each one of the features listed above is basically a composer command or two, an
 * Restricting access to the admin.
 * Validating the provided package name or the extension id if given.
 * Erroring out if installing an existing extension, updating or removing a non existing extension ...etc
-* Running the command.
-* [Logging the output](#command-output-logging).
+* Running the command. This [auto logs the output](#command-output-logging).
 * [Erroring out on command failure](#command-failure).
-* Updating the last update check.
 * Dispatching an event.
 * If running an update:
   + Clear Cache.
   + Run Migrations.
   + Publish Assets.
+  + Run an update check, and log any extensions that didn't update to their latest versions in the update process.
 
 ## Command Output Logging
-Considering this is still experimental and for the sake of easier support, each command output is logged to `storage/logs/composer` just like the flarum error logs, allowing to go back and see what happened during a command execution.
+Considering this is still experimental and especially for the sake of easier support, each command output is logged to `storage/logs/composer` just like the flarum error logs, allowing to go back and see what happened during a command execution.
 
 ## Command Failure
-When a composer command fails (recognised by the exit code), an exception is thrown containing the output of the command which is displayed through a modal in the UI. With certain command failures, we try to guess the reason, for example trying to install an incompatible extension will fail with a specific output message, which we can currently guess and display along side the output as an error in the modal.
-
-![Screenshot from 2021-09-29 14-26-37](https://user-images.githubusercontent.com/20267363/135277659-680f4f43-d7a8-4027-b7f0-51aed905caa9.png)
+When a composer command fails (recognised by the exit code), an exception is thrown containing a reason guessed by the exception based on the command output text. Guessed causes render into proper explanatory alert messages on the frontend.
 
 # Checking for Updates
 This executes the command `composer outdated -D --format json` which checks for updates of packages directly required in the root `composer.json` and outputs the results in JSON format. Only packages marked as `semver-safe-update` and `update-possible` by composer are displayed.
 
+The information about the last update check is saved into a JSON setting.
+
 ![flarum lan_admin (4)](https://user-images.githubusercontent.com/20267363/135272032-9de37599-b364-4e42-b234-1113135eaa83.png)
 
+# Global Flarum Updates
+Simply runs the command `command update --prefer-dist --no-dev -a --with-all-dependencies`, useful for updating all packages.
+
 # Patch-Minor Flarum Updates
-This executes the command `command update flarum/* --prefer-dist --no-dev -a --with-all-dependencies`, updating flarum core and its bundled extensions to the next minor or patch release. Bundled extensions can of course still be separately updated just as normal extensions.
+This changes directly required package versions to `*` and then executes the command `command update --prefer-dist --no-dev -a --with-all-dependencies`.
 
 ![flarum lan_admin (5)](https://user-images.githubusercontent.com/20267363/135276114-ae438c2f-4122-45bd-b32f-690de3b56e25.png)
 
-# Global Updates
-Runs the command `command update --prefer-dist --no-dev -a --with-all-dependencies`, useful for updating all packages.
+# Major Flarum Updates
+This changes directly required package versions to `*`, changes core to the latest major version requirement and then executes the same command above. Upon failure, it can be correctly guessed that some extensions are not compatible with the new major version, the exception details will include an array of extension package names that are not compatible, and it'll be rendered in the frontend, with the ability to run a `composer why-not flarum/core 2.0` for more details.
 
-# Major Updates
-Remains untested.
+![major update UI](https://user-images.githubusercontent.com/20267363/143277865-8323fa9a-c80f-4015-baca-fce4d2b5d585.png)
 
-![major update UI](https://user-images.githubusercontent.com/20267363/135658430-ca88674e-c5ca-4fbf-a951-df37660887b1.png)
+# Flarum Updates (global, minor, major)
+Information about the last updates ran are saved in a `last_update_run` JSON setting, which can contain an array of extension package names that didn't update to their latest version in the process, this is rendered in the frontend as warning icon buttons on the extension items, clicking on them will execute a `composer why-not`, displaying the details of the failure in a modal.
+
+![UI with list of extensions containing warning icon buttons](https://user-images.githubusercontent.com/20267363/143278774-6fada0da-dead-474b-8dfa-feda5021134f.png)
+![UI with the modal showing the details](https://user-images.githubusercontent.com/20267363/143278786-d283db62-de96-4019-954e-932d0d6eac15.png)
 
 # TODO
 https://github.com/flarum/package-manager/issues

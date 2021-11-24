@@ -3,6 +3,7 @@ This contains an explanation of how the package manager works and what it has to
 # Features
 * Installing Extensions
 * Updating Extensions
+* Removing Extensions
 * [Checking for Updates](#checking-for-updates)
 * [Global Flarum Update](#global-flarum-updates)
 * [Patch-Minor Flarum Updates](#patch-minor-flarum-updates)
